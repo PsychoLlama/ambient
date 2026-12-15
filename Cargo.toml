@@ -13,14 +13,14 @@ ambient-host = { path = "crates/ambient-host" }
 ambient-native = { path = "crates/ambient-native" }
 ambient-runtime = { path = "crates/ambient-runtime" }
 corosensei = "0.3"
-cranelift-codegen = "0.136"
-cranelift-frontend = "0.136"
-cranelift-native = "0.136"
+cranelift-codegen = "0.138"
+cranelift-frontend = "0.138"
+cranelift-native = "0.138"
 memmap2 = "0.9"
 object = { version = "0.40", default-features = false, features = ["read_core", "elf", "macho", "std", "unaligned"] }
 wasm-encoder = "0.263"
 wasmparser = { version = "0.263", default-features = false, features = ["std"] }
-wasmtime = { version = "49", default-features = false, features = ["cranelift", "runtime", "std"] }
+wasmtime = { version = "51", default-features = false, features = ["cranelift", "runtime", "std"] }
 blake3 = "1.8"
 flate2 = "1.1"
 getrandom = "0.4"
