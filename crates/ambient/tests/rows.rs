@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-mod support;
+use crate::support;
 
 use ambient::backend::native::Native;
 use ambient::builder::{self as b, BuildError, ModuleBuilder, ty};

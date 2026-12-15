@@ -3,6 +3,12 @@ name = "ambient"
 version.workspace = true
 edition.workspace = true
 description = "The Ambient programming language"
+# The tests are one program, `tests/suite.rs`, which says why.
+autotests = false
+
+[[test]]
+name = "suite"
+path = "tests/suite.rs"
 
 [features]
 default = ["command", "wasmtime"]

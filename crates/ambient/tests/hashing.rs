@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-mod support;
+use crate::support;
 
 use ambient::builder::{self as b, ModuleBuilder, ty};
 use ambient::engine::Engine;

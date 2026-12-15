@@ -25,6 +25,7 @@ What spans crates:
 
 ## Testing
 
+- The compiler's tests are one program, `crates/ambient/tests/suite.rs`, of which each file beside it is a module: a new file is named there, and `every_file_is_a_module` fails for one that is not. A program to a file is a link of the whole compiler each, which CI has no disk for.
 - Tests build a `Workspace` in memory and run an `Engine` over a `MemoryStore`; nothing touches disk, except `tests/disk.rs`, `tests/fetched.rs`, and `tests/linked.rs`, which test the `DiskStore`, fetching with `git`, and linking a native bundle with `cc`, and `crates/ambient-cli/tests`, which runs the binary, under the system's temporary directory.
 - Programs are built with builders. Text is for tests of the reader, of library methods (`support::text`), and of whole packages.
 - A program is run with `support::run` or `support::run_with`, which run it natively and in wasmtime and fail if they disagree or if either leaks an object.

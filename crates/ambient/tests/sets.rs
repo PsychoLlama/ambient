@@ -1,7 +1,7 @@
 //! The standard library's set, over its map. See "Sets" in
 //! `docs/spec/maps.md`.
 
-mod support;
+use crate::support;
 
 use ambient::value::Value;
 use proptest::prelude::*;

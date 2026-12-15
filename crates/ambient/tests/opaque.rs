@@ -1,7 +1,7 @@
 //! Opaque types: a type definition only its own module sees into, whose
 //! methods are its module's. See "Opaque types" in `docs/spec/types.md`.
 
-mod support;
+use crate::support;
 
 use ambient::engine::Engine;
 use ambient::error::Error;

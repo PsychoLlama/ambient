@@ -1,7 +1,7 @@
 //! Bounds on the type parameters of a type definition. See "Generics"
 //! in `docs/spec/types.md`.
 
-mod support;
+use crate::support;
 
 use ambient::engine::Engine;
 use ambient::error::Error;

@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-mod support;
+use crate::support;
 
 use ambient::backend::native::Natives;
 use ambient::core::{Expr as Core, Tree};
