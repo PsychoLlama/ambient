@@ -8,6 +8,10 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # A build here starts from a cache or from nothing, never from an
+      # edit, so what an incremental build keeps is only disk.
+      CARGO_INCREMENTAL: 0
     defaults:
       run:
         shell: nix develop --command bash -eo pipefail {0}
@@ -24,9 +28,11 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock', 'flake.lock') }}
+          # `target/` only grows: a cache restored by prefix is saved again
+          # with what it held. Change the number to begin an empty one.
+          key: ${{ runner.os }}-cargo-2-${{ hashFiles('**/Cargo.lock', 'flake.lock') }}
           restore-keys: |
-            ${{ runner.os }}-cargo-
+            ${{ runner.os }}-cargo-2-
       - run: treefmt --ci
       - run: cargo clippy --workspace --all-targets --quiet
       - run: cargo nextest run --workspace --show-progress=none --status-level=fail --cargo-quiet
