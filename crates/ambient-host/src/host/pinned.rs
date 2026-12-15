@@ -130,6 +130,10 @@ pub(super) fn unpinned(error: &std::io::Error) -> bool {
 
 /// What secures a connection with a server that shows what is wanted.
 fn secured_by(wanted: Wanted) -> Result<Arc<ClientConfig>, rustls::Error> {
+    // rustls deprecates `ring` for having no post-quantum key exchange,
+    // which only `aws-lc-rs` brings: a C library to build and to link into
+    // every program that connects. Until that is worth its size, `ring`.
+    #[expect(deprecated, reason = "ring is kept for its size")]
     let provider = Arc::new(rustls::crypto::ring::default_provider());
     let shown = Arc::new(Shown {
         wanted,
