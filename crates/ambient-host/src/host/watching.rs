@@ -116,7 +116,7 @@ impl Watching for Watches {
         );
         let (count, lost) = (Arc::clone(&held), Arc::clone(&missed));
         let bring = move |event: notify::Result<notify::Event>| {
-            for change in event.map(changes).unwrap_or_default() {
+            for change in event.map_or_default(changes) {
                 if room(&count) {
                     let _ = sender.send(Sent::Changed(id, Some(change)));
                 } else if !lost.swap(true, Ordering::Relaxed) {

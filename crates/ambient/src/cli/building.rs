@@ -104,7 +104,7 @@ fn natives(files: &Rc<dyn Files>, contents: Option<&Contents>, hosts: &Rc<Hosts>
                 return Err("the arguments are not three texts".to_owned());
             };
             let path = Path::new(platform).join(path);
-            let kept = hosts.get(package).map(Vec::as_slice).unwrap_or_default();
+            let kept = hosts.get(package).map_or_default(Vec::as_slice);
             // Snapshots of one package declare one extern, so the
             // host code of any of them that has it is the extern's.
             let read = kept.iter().flatten().find_map(|contents| {

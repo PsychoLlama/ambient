@@ -171,7 +171,7 @@ fn code_brings_the_state_its_target_lacks() {
         .iter()
         .map(|name| address(name).unwrap_i32())
         .collect();
-    assert!(!names.is_empty());
+    assert_ne!(names, Vec::<&str>::new());
     assert_eq!(addresses.len(), names.len());
     assert!(!addresses.contains(&0));
 }

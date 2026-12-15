@@ -169,7 +169,10 @@ mod tests {
             problems(&outcome, |_| vec!["  in a test".to_owned()]),
             ["does not hold: it holds", "fault: not yet\n  in a test"]
         );
-        assert!(problems(&passed, |_| panic!("nothing to name")).is_empty());
+        assert_eq!(
+            problems(&passed, |_| panic!("nothing to name")),
+            Vec::<String>::new()
+        );
     }
 
     #[test]

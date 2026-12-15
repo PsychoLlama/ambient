@@ -162,8 +162,7 @@ impl Engine<'_> {
         let holdings = self.holdings()?;
         let held = holdings.get(package);
         Ok(Some(
-            held.map(|held| held.iter().cloned().collect())
-                .unwrap_or_default(),
+            held.map_or_default(|held| held.iter().cloned().collect()),
         ))
     }
 

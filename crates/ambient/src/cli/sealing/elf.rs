@@ -99,7 +99,7 @@ fn relocated(relocations: &mut [u8], size: usize, endian: Endianness, now: &[u32
 /// more sections than a symbol can say: reordered as the symbols were.
 fn indexed(table: &mut [u8], now: &[u32]) {
     let was = table.to_vec();
-    for (from, index) in was.chunks_exact(4).enumerate() {
+    for (from, index) in was.as_chunks::<4>().0.iter().enumerate() {
         let place = now.get(from).copied().unwrap_or_default() as usize * 4;
         if let Some(to) = table.get_mut(place..place + 4) {
             to.copy_from_slice(index);

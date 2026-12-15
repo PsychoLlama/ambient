@@ -51,7 +51,7 @@ pub(super) fn read(artifact: &[u8]) -> Result<(&[u8], Calls, usize), String> {
     let body = rest.len().checked_sub(count * 6).ok_or_else(broken)?;
     let (body, table) = rest.split_at(body);
     let mut calls = Calls::new();
-    for call in table.chunks_exact(6) {
+    for call in table.as_chunks::<6>().0 {
         let offset = u32::from_le_bytes([call[0], call[1], call[2], call[3]]) as usize;
         let entry = usize::from(u16::from_le_bytes([call[4], call[5]]));
         let entry = Entry::ALL.get(entry).ok_or_else(broken)?;

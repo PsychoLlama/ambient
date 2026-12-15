@@ -126,8 +126,8 @@ fn a_run_is_reused_while_what_it_observed_still_holds() {
     let again = build(&store, &world, true);
 
     assert_eq!(again.main, Ok(int(5)));
-    assert!(again.ran.is_empty());
-    assert!(again.checked.is_empty());
+    assert_eq!(again.ran, Vec::<String>::new());
+    assert_eq!(again.checked, Vec::<String>::new());
 }
 
 #[test]
@@ -150,7 +150,7 @@ fn a_run_that_observed_something_volatile_is_never_reused() {
 
     assert_eq!(again.ran, [SETTING]);
     // It gave what it gave before, so nothing built from it changes.
-    assert!(again.checked.is_empty());
+    assert_eq!(again.checked, Vec::<String>::new());
 }
 
 #[test]

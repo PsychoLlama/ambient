@@ -184,7 +184,7 @@ pub fn kept(files: &dyn Files, project: &Project) -> Result<Vec<(PathBuf, bool)>
         let listed = manifest(files, &directory)?.package;
         let contents = Contents {
             directory: directory.clone(),
-            listed: listed.map(|package| package.files).unwrap_or_default(),
+            listed: listed.map_or_default(|package| package.files),
         };
         let now = contents
             .snapshot(files)

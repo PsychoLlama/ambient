@@ -65,7 +65,7 @@ fn what_one_process_stored_the_next_finds() {
     let scratch = Scratch::new();
 
     assert_eq!(build(&scratch.0), ["app:main.main"]);
-    assert!(build(&scratch.0).is_empty());
+    assert_eq!(build(&scratch.0), Vec::<String>::new());
 }
 
 #[test]

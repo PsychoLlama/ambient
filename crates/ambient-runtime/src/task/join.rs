@@ -104,8 +104,7 @@ unsafe fn joined(context: *mut Context) -> Word {
             // cannot leave before they have, so it passes it on and waits.
             let children = scheduler.joins[id]
                 .as_ref()
-                .map(|join| join.children.clone())
-                .unwrap_or_default();
+                .map_or_default(|join| join.children.clone());
             for child in children {
                 if scheduler.live(child) {
                     scheduler.cancel(child);

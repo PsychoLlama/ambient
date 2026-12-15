@@ -170,7 +170,7 @@ fn a_non_recursive_type_definition_is_transparent() {
     let spelled = check([spelled]).unwrap();
 
     assert_eq!(named.tree, spelled.tree);
-    assert!(named.slots.is_empty());
+    assert_eq!(named.slots, Vec::<ambient::symbol::Symbol>::new());
 }
 
 fn list_of_int(name: &str) -> Definition {

@@ -90,7 +90,7 @@ pub(super) fn names(name: &str) -> bool {
 /// The path `path` is from `directory`, with no step that goes nowhere
 /// or back: what `.` and `..` name is in the directory, not the path.
 fn placed(directory: Option<String>, path: &Path) -> PathBuf {
-    let from = directory.map(PathBuf::from).unwrap_or_default();
+    let from = directory.map_or_default(PathBuf::from);
     from.join(path)
         .components()
         .fold(PathBuf::new(), |mut placed, step| {

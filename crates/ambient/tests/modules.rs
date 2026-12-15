@@ -320,7 +320,7 @@ fn locals_shadow_definitions_and_are_numbered_in_binding_order() {
         panic!("not a function")
     };
     let local = |n| Box::new(Expr::Local(n));
-    assert!(open.slots.is_empty());
+    assert_eq!(open.slots, Vec::<ambient::symbol::Symbol>::new());
     assert_eq!(
         function.body,
         Expr::Let {

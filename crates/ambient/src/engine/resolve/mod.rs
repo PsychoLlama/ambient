@@ -61,14 +61,11 @@ impl Engine<'_> {
                 let written = definition;
                 let definition = resolver.definition(written)?;
                 let skipped = body_of(written)
-                    .map(|body| intrinsic::numbered(body, &resolver.dropped))
-                    .unwrap_or_default();
+                    .map_or_default(|body| intrinsic::numbered(body, &resolver.dropped));
                 let added = body_of(&definition)
-                    .map(|body| intrinsic::numbered(body, &resolver.added))
-                    .unwrap_or_default();
+                    .map_or_default(|body| intrinsic::numbered(body, &resolver.added));
                 let stood = body_of(&definition)
-                    .map(|body| intrinsic::stood(body, &resolver.stood))
-                    .unwrap_or_default();
+                    .map_or_default(|body| intrinsic::stood(body, &resolver.stood));
                 let digest = digest("resolved", &definition);
                 Ok(Resolved {
                     definition,

@@ -359,7 +359,7 @@ impl Layout<'_> {
         Ok(Laid {
             body,
             calls,
-            stream: stream.map(|stream| stream.bytes).unwrap_or_default(),
+            stream: stream.map_or_default(|stream| stream.bytes),
         })
     }
 }

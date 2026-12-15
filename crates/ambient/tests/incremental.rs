@@ -367,12 +367,18 @@ fn rechecked_after(before: &[&str], after: &[&str]) -> Vec<String> {
 
 #[test]
 fn a_method_added_to_a_shape_rechecks_no_call_of_another() {
-    assert!(rechecked_after(&["same"], &["same", "other"]).is_empty());
+    assert_eq!(
+        rechecked_after(&["same"], &["same", "other"]),
+        Vec::<String>::new()
+    );
 }
 
 #[test]
 fn a_method_taken_from_a_shape_rechecks_no_call_of_another() {
-    assert!(rechecked_after(&["other", "same"], &["same"]).is_empty());
+    assert_eq!(
+        rechecked_after(&["other", "same"], &["same"]),
+        Vec::<String>::new()
+    );
 }
 
 /// A leaf that says `said` to a build, on itself and in its body.

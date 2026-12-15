@@ -293,7 +293,7 @@ fn a_generated_module_is_made_once_for_a_store() {
         engine.ran(Stage::Check)
     };
 
-    assert!(!build().is_empty());
+    assert_ne!(build(), Vec::<String>::new());
     assert_eq!(build(), Vec::<String>::new());
 }
 

@@ -305,10 +305,7 @@ pub(super) unsafe extern "C" fn dispatch(
         ticket: None,
         unwound: false,
         number,
-        row: native
-            .as_ref()
-            .map(|native| native.row.clone())
-            .unwrap_or_default(),
+        row: native.as_ref().map_or_default(|native| native.row.clone()),
         handlers: bindings,
         failed: None,
     };

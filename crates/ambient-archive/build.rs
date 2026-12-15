@@ -74,7 +74,7 @@ fn main() {
     asking.args(["--", "--print", "native-static-libs"]);
     let asked = asking.output();
     let built = asked.as_ref().is_ok_and(|ran| ran.status.success());
-    let said = asked.map(|ran| ran.stderr).unwrap_or_default();
+    let said = asked.map_or_default(|ran| ran.stderr);
     let said = String::from_utf8_lossy(&said);
     assert!(built, "building the launcher failed:\n{said}");
     packed(
