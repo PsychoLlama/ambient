@@ -24,9 +24,9 @@ wasmtime = { version = "51", default-features = false, features = ["cranelift", 
 blake3 = "1.8"
 flate2 = "1.1"
 getrandom = "0.4"
-hmac = "0.12"
-sha1 = "0.10"
-sha2 = "0.10"
+hmac = "0.13"
+sha1 = "0.11"
+sha2 = "0.11"
 subtle = "2.6"
 clap = { version = "4.6", features = ["derive"] }
 proptest = "1.12"

@@ -5,7 +5,7 @@
 //! None of it reaches a world, so each is offered as verifiable: called
 //! again, it gives what it gave.
 
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha1::Sha1;
 use sha2::{Digest, Sha256, Sha512};
 use subtle::ConstantTimeEq;
@@ -45,8 +45,8 @@ impl Algorithm {
 
     fn hmac(self, key: &[u8], data: &[u8]) -> Vec<u8> {
         /// The HMAC by one hash. A key of any length is one it takes.
-        fn signed<M: Mac + hmac::digest::KeyInit>(key: &[u8], data: &[u8]) -> Vec<u8> {
-            let Ok(mut mac) = <M as Mac>::new_from_slice(key) else {
+        fn signed<M: Mac + KeyInit>(key: &[u8], data: &[u8]) -> Vec<u8> {
+            let Ok(mut mac) = <M as KeyInit>::new_from_slice(key) else {
                 return Vec::new();
             };
             mac.update(data);
